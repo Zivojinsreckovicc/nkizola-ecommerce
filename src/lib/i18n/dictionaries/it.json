@@ -62,12 +62,12 @@
     ]
   },
   "matchday": {
-    "eyebrow": "Giorno di partita allo Stadion Drvarski",
-    "title": "Due squadre scendono in campo.",
-    "titleAccent": "Tutta la città trattiene il fiato.",
-    "body": "Ad ogni partita in casa la squadra si schiera sullo stesso campo con l'Adriatico alle spalle e le tribune piene di blu e giallo. Ciò che indossi sugli spalti, loro lo indossano sull'erba.",
-    "cta": "Acquista l'abbigliamento da partita",
-    "imageAlt": "L'NK Izola e la squadra ospite schierate al centro del campo prima del fischio d'inizio allo Stadion Drvarski"
+    "eyebrow": "Stadio comunale di Izola",
+    "title": "Passione in campo",
+    "titleAccent": "e sugli spalti!",
+    "body": "Ogni partita è una nuova occasione per mostrare il tuo sostegno al club. Indossa la maglia, metti la sciarpa e tifa con orgoglio per l'Izola con i colori del club.",
+    "cta": "Scopri la collezione",
+    "imageAlt": "L'NK Izola e la squadra ospite schierate al centro del campo prima del fischio d'inizio allo Stadio comunale di Izola"
   },
   "onThePitch": {
     "eyebrow": "Dal campo",
@@ -78,30 +78,10 @@
     "cta": "Acquista il kit",
     "imageAlt": "Un attaccante dell'NK Izola che punta un difensore durante una partita in casa"
   },
-  "fanStories": {
-    "eyebrow": "Storie dei tifosi",
-    "title": "I momenti che non dimentichiamo mai",
-    "body": "Ogni maglia porta con sé un ricordo. Ecco cosa significa indossare il blu e il giallo per le persone sugli spalti.",
-    "items": [
-      {
-        "quote": "Ultimo minuto, pioggia che arriva dal mare, e la palla entra rimbalzando sul palo lontano. Tutta la tribuna è esplosa in un attimo — sconosciuti che si abbracciavano come una famiglia. Mi vengono ancora i brividi passando davanti a quella porta.",
-        "moment": "Gol vittoria al 94º contro il Koper"
-      },
-      {
-        "quote": "Mio nonno mi portò alla mia prima partita con questa sciarpa. Vent'anni dopo l'ho avvolta attorno a mio figlio prima del fischio d'inizio. Il blu e il giallo ora scorrono in famiglia.",
-        "moment": "Tre generazioni in tribuna"
-      },
-      {
-        "quote": "Eravamo sotto 2–0 all'intervallo e nessuno se n'è andato. Due colpi di testa e un tiro a giro dopo, quella notte la città non ha dormito. Ecco perché continuo a tornare.",
-        "moment": "La rimonta sotto i riflettori"
-      }
-    ]
-  },
   "homeContact": {
-    "eyebrow": "Salutaci",
-    "title": "Domande?",
-    "titleAccent": "Scrivici",
-    "body": "Ordini, taglie, rifornimenti o qualsiasi cosa blu e gialla — un tifoso dall'altra parte ti risponderà."
+    "title": "Hai una domanda?",
+    "titleAccent": "Scrivici.",
+    "body": "Per qualsiasi informazione su ordini, taglie, disponibilità o sui nostri prodotti siamo felici di aiutarti."
   },
   "products": {
     "title": "Negozio",
@@ -179,10 +159,8 @@
     "sendHeading": "Invia un messaggio",
     "details": {
       "emailLabel": "E-mail",
-      "locationLabel": "Dove siamo",
-      "locationValue": "Izola, costa slovena",
-      "matchdaysLabel": "Giorni di partita",
-      "matchdaysValue": "Stadion Drvarski — ogni partita in casa"
+      "locationLabel": "Posizione",
+      "locationValue": "Stadio comunale di Izola, Slovenia"
     },
     "form": {
       "companyLabel": "Azienda",

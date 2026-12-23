@@ -62,12 +62,12 @@
     ]
   },
   "matchday": {
-    "eyebrow": "Tekma na Stadionu Drvarski",
-    "title": "Dve ekipi stopita na igrišče.",
-    "titleAccent": "Vse mesto zadrži dih.",
-    "body": "Ob vsaki domači tekmi ekipa stopi na isto igrišče z Jadranom za hrbtom in tribunami, polnimi modre in rumene. Kar nosiš na tribuni, oni nosijo na travi.",
-    "cta": "Nakupuj opremo za tekmo",
-    "imageAlt": "NK Izola in gostujoča ekipa, postrojeni na sredini igrišča pred začetkom tekme na Stadionu Drvarski"
+    "eyebrow": "Mestni stadion Izola",
+    "title": "Strast na igrišču",
+    "titleAccent": "in tribunah!",
+    "body": "Vsaka tekma je nova priložnost, da pokažeš svojo podporo klubu. Obleci dres, nadeni si šal in s ponosom navijaj za Izolo v klubskih barvah.",
+    "cta": "Odkrij kolekcijo",
+    "imageAlt": "NK Izola in gostujoča ekipa, postrojeni na sredini igrišča pred začetkom tekme na Mestnem stadionu Izola"
   },
   "onThePitch": {
     "eyebrow": "Z igrišča",
@@ -78,30 +78,10 @@
     "cta": "Nakupuj opremo",
     "imageAlt": "Napadalec NK Izola se prebija mimo branilca med domačo tekmo"
   },
-  "fanStories": {
-    "eyebrow": "Zgodbe navijačev",
-    "title": "Trenutki, ki jih nikoli ne pozabimo",
-    "body": "Vsak dres nosi spomin. Tukaj je, kaj nošenje modre in rumene pomeni ljudem na tribuni.",
-    "items": [
-      {
-        "quote": "Zadnja minuta, dež z morja, in žoga pade noter od daljne vratnice. Cela tribuna je vstala naenkrat — neznanci so se objemali kot družina. Še vedno me strese, ko grem mimo tistega gola.",
-        "moment": "Zmagoviti gol v 94. minuti proti Kopru"
-      },
-      {
-        "quote": "Dedek me je pripeljal na mojo prvo tekmo v tem šalu. Dvajset let kasneje sem ga pred tekmo ovil okoli svojega otroka. Modra in rumena zdaj tečeta v družini.",
-        "moment": "Tri generacije na tribuni"
-      },
-      {
-        "quote": "Na polčasu smo zaostajali z 2–0 in nihče ni odšel. Dva gola z glavo in en projektil kasneje mesto tisto noč ni spalo. Zato se vedno znova vračam.",
-        "moment": "Preobrat pod žarometi"
-      }
-    ]
-  },
   "homeContact": {
-    "eyebrow": "Pozdravi nas",
-    "title": "Vprašanja?",
-    "titleAccent": "Piši nam",
-    "body": "Naročila, velikosti, zaloge ali karkoli modro-rumenega — navijač na drugi strani ti bo odgovoril."
+    "title": "Imaš vprašanje?",
+    "titleAccent": "Piši nam.",
+    "body": "Za vse informacije glede naročil, velikosti, zaloge ali naših izdelkov smo ti z veseljem na voljo."
   },
   "products": {
     "title": "Trgovina",
@@ -179,10 +159,8 @@
     "sendHeading": "Pošlji sporočilo",
     "details": {
       "emailLabel": "E-pošta",
-      "locationLabel": "Najdeš nas",
-      "locationValue": "Izola, slovenska obala",
-      "matchdaysLabel": "Dnevi tekem",
-      "matchdaysValue": "Stadion Drvarski — ob vsaki domači tekmi"
+      "locationLabel": "Lokacija",
+      "locationValue": "Mestni stadion Izola, Slovenija"
     },
     "form": {
       "companyLabel": "Podjetje",

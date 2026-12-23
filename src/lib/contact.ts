@@ -18,6 +18,5 @@ export function getContactDetails(dict: Dictionary): ContactDetail[] {
   return [
     { label: details.emailLabel, value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
     { label: details.locationLabel, value: details.locationValue },
-    { label: details.matchdaysLabel, value: details.matchdaysValue },
   ];
 }

@@ -62,12 +62,12 @@
     ]
   },
   "matchday": {
-    "eyebrow": "Matchday at Stadion Drvarski",
-    "title": "Two teams walk out.",
-    "titleAccent": "One town holds its breath.",
-    "body": "Every home fixture, the squad lines up on this same pitch with the Adriatic at their backs and the stands full of blue and yellow. Whatever you wear on the terraces, they wear on the grass.",
-    "cta": "Shop matchday gear",
-    "imageAlt": "NK Izola and the visiting side lined up at the centre circle before kickoff at Stadion Drvarski"
+    "eyebrow": "Izola City Stadium",
+    "title": "Passion on the pitch",
+    "titleAccent": "and in the stands!",
+    "body": "Every match is a new chance to show your support for the club. Put on the jersey, wrap up in your scarf and cheer for Izola with pride in the club colours.",
+    "cta": "Discover the collection",
+    "imageAlt": "NK Izola and the visiting side lined up at the centre circle before kickoff at Izola City Stadium"
   },
   "onThePitch": {
     "eyebrow": "From the pitch",
@@ -78,30 +78,10 @@
     "cta": "Shop the kit",
     "imageAlt": "An NK Izola forward driving at a defender during a home match"
   },
-  "fanStories": {
-    "eyebrow": "Fan stories",
-    "title": "The moments we never forget",
-    "body": "Every shirt carries a memory. Here's what wearing the blue and yellow means to the people in the stand.",
-    "items": [
-      {
-        "quote": "Last minute, rain coming off the sea, and the ball drops in off the far post. The whole stand went up at once — strangers hugging like family. I still get chills walking past that goal.",
-        "moment": "94th-minute winner vs. Koper"
-      },
-      {
-        "quote": "My grandfather brought me to my first match in this scarf. Twenty years later I wrapped it around my own kid before kickoff. Blue and yellow runs in the family now.",
-        "moment": "Three generations in the stand"
-      },
-      {
-        "quote": "We were 2–0 down at half time and nobody left. Two headers and a screamer later, the town didn't sleep that night. That's why I keep coming back.",
-        "moment": "The comeback under the lights"
-      }
-    ]
-  },
   "homeContact": {
-    "eyebrow": "Say hello",
-    "title": "Questions?",
-    "titleAccent": "Talk to us",
-    "body": "Orders, sizing, restocks or anything blue and yellow — a supporter on the other side will get back to you."
+    "title": "Got a question?",
+    "titleAccent": "Write to us.",
+    "body": "We're happy to help with anything about orders, sizing, stock or our products."
   },
   "products": {
     "title": "Shop",
@@ -179,10 +159,8 @@
     "sendHeading": "Send a message",
     "details": {
       "emailLabel": "Email",
-      "locationLabel": "Find us",
-      "locationValue": "Izola, Slovenian coast",
-      "matchdaysLabel": "Matchdays",
-      "matchdaysValue": "Stadion Drvarski — every home game"
+      "locationLabel": "Location",
+      "locationValue": "Izola City Stadium, Slovenia"
     },
     "form": {
       "companyLabel": "Company",

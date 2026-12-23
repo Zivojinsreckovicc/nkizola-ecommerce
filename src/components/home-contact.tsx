@@ -19,9 +19,6 @@ export function HomeContact({
         <div className="h-2 bg-linear-to-r from-sky-blue via-sea-blue to-sun-yellow" />
         <div className="grid gap-10 p-8 sm:p-12 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col justify-center">
-            <p className="mb-3 font-semibold tracking-widest text-sky-blue uppercase">
-              {dict.homeContact.eyebrow}
-            </p>
             <h2 className="font-display text-3xl leading-tight tracking-wide uppercase sm:text-4xl">
               {dict.homeContact.title}{" "}
               <span className="text-sun-yellow">

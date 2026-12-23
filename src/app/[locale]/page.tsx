@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FanStories } from "@/components/fan-stories";
 import { HomeContact } from "@/components/home-contact";
 import { MatchdayBanner } from "@/components/matchday-banner";
 import { OnThePitch } from "@/components/on-the-pitch";
@@ -189,7 +188,6 @@ export default async function HomePage({ params }: Props) {
       <Collections locale={locale} dict={dict} />
       <StatCounters locale={locale} stats={dict.stats} />
       <OnThePitch locale={locale} dict={dict} />
-      <FanStories dict={dict} />
       <ClubStory dict={dict} />
       <HomeContact locale={locale} dict={dict} />
     </>
