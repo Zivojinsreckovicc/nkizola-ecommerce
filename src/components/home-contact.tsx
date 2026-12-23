@@ -20,13 +20,13 @@ export function HomeContact({
         <div className="grid gap-10 p-8 sm:p-12 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col justify-center">
             <h2 className="font-display text-3xl leading-tight tracking-wide uppercase sm:text-4xl">
-              {dict.homeContact.title}{" "}
+              {dict.contact.headerTitle}{" "}
               <span className="text-sun-yellow">
-                {dict.homeContact.titleAccent}
+                {dict.contact.headerTitleAccent}
               </span>
             </h2>
             <p className="mt-4 max-w-md text-sand/85">
-              {dict.homeContact.body}
+              {dict.contact.headerBody}
             </p>
             <dl className="mt-8 space-y-4">
               {details.map((detail) => (

@@ -31,11 +31,6 @@ function ContactHeader({ dict }: { dict: Dictionary }) {
         className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20"
       >
         <StaggerItem>
-          <p className="mb-4 font-semibold tracking-widest text-sky-blue uppercase">
-            {dict.contact.headerEyebrow}
-          </p>
-        </StaggerItem>
-        <StaggerItem>
           <h1 className="max-w-2xl font-display text-4xl leading-tight tracking-wide uppercase sm:text-6xl">
             {dict.contact.headerTitle}{" "}
             <span className="text-sun-yellow">
