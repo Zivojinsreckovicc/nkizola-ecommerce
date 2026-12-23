@@ -28,10 +28,10 @@ function ContactHeader({ dict }: { dict: Dictionary }) {
     <section className="bg-deep-sea text-sand">
       <Stagger
         immediate
-        className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20"
+        className="shell py-16 sm:py-24"
       >
         <StaggerItem>
-          <h1 className="max-w-2xl font-display text-4xl leading-tight tracking-wide uppercase sm:text-6xl">
+          <h1 className="headline-xl max-w-5xl">
             {dict.contact.headerTitle}{" "}
             <span className="text-sun-yellow">
               {dict.contact.headerTitleAccent}
@@ -44,10 +44,6 @@ function ContactHeader({ dict }: { dict: Dictionary }) {
           </p>
         </StaggerItem>
       </Stagger>
-      <div
-        aria-hidden="true"
-        className="h-2 bg-linear-to-r from-sky-blue via-sea-blue to-sun-yellow"
-      />
     </section>
   );
 }
@@ -62,16 +58,16 @@ export default async function ContactPage({ params }: Props) {
   return (
     <>
       <ContactHeader dict={dict} />
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <section className="shell py-16 sm:py-24">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <Reveal>
-            <h2 className="font-display text-2xl tracking-wide text-deep-sea uppercase">
+            <h2 className="headline-md text-deep-sea">
               {dict.contact.reachHeading}
             </h2>
             <dl className="mt-8 space-y-6">
               {details.map((detail) => (
                 <div key={detail.label}>
-                  <dt className="text-sm font-semibold tracking-wide text-sea-blue uppercase">
+                  <dt className="eyebrow text-sea-blue">
                     {detail.label}
                   </dt>
                   <dd className="mt-1 text-lg text-ink/85">
@@ -95,7 +91,7 @@ export default async function ContactPage({ params }: Props) {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <h2 className="font-display text-2xl tracking-wide text-deep-sea uppercase">
+            <h2 className="headline-md text-deep-sea">
               {dict.contact.sendHeading}
             </h2>
             <div className="mt-8">

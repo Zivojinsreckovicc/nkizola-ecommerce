@@ -47,7 +47,7 @@ export default async function CollectionPage({ params }: Props) {
   if (!collection) notFound();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="shell py-12 sm:py-16">
       <Link
         href={localizePath(locale, "/products")}
         className="text-sm font-semibold text-sea-blue hover:text-deep-sea"
@@ -55,11 +55,11 @@ export default async function CollectionPage({ params }: Props) {
         ← {dict.common.backToProducts}
       </Link>
       <Reveal immediate>
-        <h1 className="mt-4 font-display text-4xl tracking-wide text-deep-sea uppercase">
+        <h1 className="headline-lg mt-4 text-deep-sea">
           {collection.title}
         </h1>
         {collection.description && (
-          <p className="mt-3 max-w-2xl text-deep-sea/80">
+          <p className="mt-4 max-w-2xl text-lg text-deep-sea/80">
             {collection.description}
           </p>
         )}

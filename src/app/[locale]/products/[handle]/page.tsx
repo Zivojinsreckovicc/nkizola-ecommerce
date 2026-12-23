@@ -119,7 +119,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="shell py-10 sm:py-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -132,7 +132,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
         ← {dict.common.backToProducts}
       </Link>
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-2">
+      <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
         <Reveal immediate className="space-y-4">
           <div className="relative aspect-square overflow-hidden rounded-xl bg-white">
             {product.featuredImage ? (
@@ -171,8 +171,8 @@ export default async function ProductPage({ params, searchParams }: Props) {
           )}
         </Reveal>
 
-        <Reveal immediate delay={0.1}>
-          <h1 className="font-display text-4xl tracking-wide text-deep-sea uppercase">
+        <Reveal immediate delay={0.1} className="lg:sticky lg:top-28">
+          <h1 className="headline-md text-deep-sea">
             {product.title}
           </h1>
           <Price

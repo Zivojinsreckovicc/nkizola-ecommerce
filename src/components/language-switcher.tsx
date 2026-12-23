@@ -10,26 +10,6 @@ import {
   type Locale,
 } from "@/lib/i18n/config";
 
-function GlobeIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <circle cx="12" cy="12" r="10" />
-      <path d="M2 12h20" />
-      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-    </svg>
-  );
-}
-
 function Switcher({
   locale,
   label,
@@ -42,36 +22,28 @@ function Switcher({
   suffix: string;
 }) {
   return (
-    <details className="group relative">
-      <summary
-        aria-label={label}
-        className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium tracking-wide uppercase transition-colors hover:text-sky-blue [&::-webkit-details-marker]:hidden"
-      >
-        <GlobeIcon />
-        {locale.toUpperCase()}
-      </summary>
-      <ul className="absolute right-0 z-20 mt-2 min-w-44 overflow-hidden rounded-lg border border-deep-sea/10 bg-white py-1 text-ink shadow-lg">
-        {locales.map((option) => {
-          const isActive = option === locale;
-          return (
-            <li key={option}>
-              <Link
-                href={`${localizePath(option, path)}${suffix}`}
-                hrefLang={option}
-                aria-current={isActive ? "true" : undefined}
-                className={`block px-4 py-2 text-sm transition-colors ${
-                  isActive
-                    ? "font-semibold text-sea-blue"
-                    : "hover:bg-sky-blue/10"
-                }`}
-              >
-                {localeNames[option]}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </details>
+    <nav
+      aria-label={label}
+      className="flex rounded-xl border border-sand/20 p-0.5"
+    >
+      {locales.map((option) => {
+        const isActive = option === locale;
+        return (
+          <Link
+            key={option}
+            href={`${localizePath(option, path)}${suffix}`}
+            hrefLang={option}
+            aria-label={localeNames[option]}
+            aria-current={isActive ? "true" : undefined}
+            className={`rounded-lg px-2.5 py-1 text-xs font-semibold uppercase transition-colors ${
+              isActive ? "bg-sand text-deep-sea" : "hover:text-sky-blue"
+            }`}
+          >
+            {option}
+          </Link>
+        );
+      })}
+    </nav>
   );
 }
 

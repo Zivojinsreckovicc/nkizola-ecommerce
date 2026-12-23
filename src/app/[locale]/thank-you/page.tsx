@@ -29,10 +29,10 @@ function ThankYouHero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <section className="bg-deep-sea text-sand">
       <Stagger
         immediate
-        className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20"
+        className="shell py-16 sm:py-24"
       >
         <StaggerItem>
-          <p className="mb-4 flex items-center gap-2 font-semibold tracking-widest text-sky-blue uppercase">
+          <p className="eyebrow mb-4 flex items-center gap-2 text-sky-blue">
             <span
               aria-hidden="true"
               className="flex h-6 w-6 items-center justify-center rounded-full bg-sun-yellow text-sm text-ink"
@@ -43,7 +43,7 @@ function ThankYouHero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </p>
         </StaggerItem>
         <StaggerItem>
-          <h1 className="max-w-3xl font-display text-4xl leading-tight tracking-wide uppercase sm:text-6xl">
+          <h1 className="headline-lg max-w-4xl">
             {dict.thankYou.title}{" "}
             <span className="text-sun-yellow">{dict.thankYou.titleAccent}</span>
           </h1>
@@ -57,23 +57,19 @@ function ThankYouHero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href={localizePath(locale, "/products")}
-              className="inline-block rounded-full bg-sun-yellow px-8 py-4 text-center font-display text-lg tracking-wide text-ink uppercase transition-colors hover:bg-sun-yellow/85"
+              className="btn btn-primary"
             >
               {dict.thankYou.ctaShop}
             </Link>
             <Link
               href={localizePath(locale, "/")}
-              className="inline-block rounded-full border border-sand/40 px-8 py-4 text-center font-display text-lg tracking-wide text-sand uppercase transition-colors hover:border-sand hover:bg-sand hover:text-deep-sea"
+              className="btn btn-outline-light"
             >
               {dict.thankYou.ctaHome}
             </Link>
           </div>
         </StaggerItem>
       </Stagger>
-      <div
-        aria-hidden="true"
-        className="h-2 bg-linear-to-r from-sky-blue via-sea-blue to-sun-yellow"
-      />
     </section>
   );
 }
@@ -95,12 +91,12 @@ async function KeepBrowsing({
     return (
       <Reveal
         as="section"
-        className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6"
+        className="shell py-16 sm:py-24"
       >
-        <h2 className="font-display text-3xl tracking-wide text-deep-sea uppercase">
+        <h2 className="headline-lg text-deep-sea">
           {dict.home.featuredEmptyTitle}
         </h2>
-        <p className="mx-auto mt-4 max-w-md text-deep-sea/70">
+        <p className="mt-4 max-w-md text-lg text-deep-sea/75">
           {dict.home.featuredEmptyBody}
         </p>
       </Reveal>
@@ -108,14 +104,14 @@ async function KeepBrowsing({
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-      <Reveal className="mb-8 flex items-end justify-between gap-4">
-        <h2 className="font-display text-3xl tracking-wide text-deep-sea uppercase">
+    <section className="shell py-16 sm:py-24">
+      <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <h2 className="headline-lg text-deep-sea">
           {dict.thankYou.shopHeading}
         </h2>
         <Link
           href={localizePath(locale, "/products")}
-          className="shrink-0 text-sm font-semibold text-sea-blue hover:text-deep-sea"
+          className="btn btn-outline"
         >
           {dict.common.viewAll} →
         </Link>
@@ -131,7 +127,7 @@ async function KeepBrowsing({
               <Link
                 key={collection.id}
                 href={localizePath(locale, `/collections/${collection.handle}`)}
-                className="rounded-full border border-deep-sea/30 bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-deep-sea"
+                className="chip"
               >
                 {collection.title}
               </Link>

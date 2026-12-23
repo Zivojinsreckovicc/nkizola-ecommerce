@@ -120,7 +120,7 @@ function LineItem({
         </div>
 
         <div className="flex items-center justify-between">
-          <div className="flex items-center rounded-full border border-deep-sea/30 bg-white">
+          <div className="flex items-center rounded-xl border border-deep-sea/20 bg-white">
             <form
               action={updateItemQuantity.bind(
                 null,
@@ -182,7 +182,7 @@ export default async function CartPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="font-display text-4xl tracking-wide text-deep-sea uppercase">
+      <h1 className="headline-lg text-deep-sea">
         {dict.cart.title}
       </h1>
 
@@ -191,7 +191,7 @@ export default async function CartPage({ params }: Props) {
           <p className="text-deep-sea/70">{dict.cart.emptyBody}</p>
           <Link
             href={localizePath(locale, "/products")}
-            className="mt-8 inline-block rounded-full bg-sun-yellow px-8 py-4 font-display text-lg tracking-wide text-ink uppercase transition-colors hover:bg-sun-yellow/85"
+            className="btn btn-primary mt-8"
           >
             {dict.cart.emptyCta}
           </Link>
@@ -204,7 +204,7 @@ export default async function CartPage({ params }: Props) {
             ))}
           </ul>
 
-          <div className="mt-4 rounded-xl border border-deep-sea/10 bg-white p-6 shadow-sm">
+          <div className="mt-4 rounded-2xl bg-sky-blue/15 p-6 sm:p-8">
             <div className="flex justify-between text-sm text-ink/70">
               <span>{dict.cart.subtotal}</span>
               <span>{formatPrice(cart.cost.subtotalAmount, locale)}</span>
@@ -213,16 +213,16 @@ export default async function CartPage({ params }: Props) {
               <span>{dict.cart.total}</span>
               <span>{formatPrice(cart.cost.totalAmount, locale)}</span>
             </div>
-            <p className="mt-1 text-xs text-ink/50">{dict.cart.shippingNote}</p>
+            <p className="mt-1 text-xs text-ink/70">{dict.cart.shippingNote}</p>
             <a
               href={cart.checkoutUrl}
-              className="mt-6 block rounded-full bg-sun-yellow px-8 py-4 text-center font-display text-lg tracking-wide text-ink uppercase transition-colors hover:bg-sun-yellow/85"
+              className="btn btn-primary mt-6 w-full"
             >
               {dict.common.checkout}
             </a>
             <Link
               href={localizePath(locale, "/products")}
-              className="mt-3 block rounded-full border border-deep-sea/30 bg-white px-8 py-4 text-center font-display text-lg tracking-wide text-deep-sea uppercase transition-colors hover:border-deep-sea"
+              className="btn btn-outline mt-3 w-full"
             >
               ← {dict.cart.continueShopping}
             </Link>

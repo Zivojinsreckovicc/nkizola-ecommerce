@@ -18,6 +18,67 @@ body {
   color: var(--color-ink);
 }
 
+/* Shared building blocks. Kept in the components layer so a one-off Tailwind
+   utility on the element always wins. */
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-8;
+  }
+
+  .headline-xl,
+  .headline-lg,
+  .headline-md {
+    @apply font-display uppercase;
+    /* Room for the carons on Š, Č and Ž. */
+    line-height: 1.22;
+    text-wrap: balance;
+  }
+
+  .headline-xl {
+    font-size: clamp(3.25rem, 8.5vw, 7.5rem);
+  }
+
+  .headline-lg {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .headline-md {
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold tracking-wider uppercase;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-xl border border-transparent px-6 py-3.5 text-center text-base font-semibold transition-colors;
+  }
+
+  .btn-primary {
+    @apply bg-sun-yellow text-ink hover:bg-sun-yellow/85;
+  }
+
+  .btn-dark {
+    @apply bg-deep-sea text-sand hover:bg-deep-sea/85;
+  }
+
+  .btn-outline {
+    @apply border-deep-sea/25 text-deep-sea hover:border-deep-sea hover:bg-deep-sea hover:text-sand;
+  }
+
+  .btn-outline-light {
+    @apply border-sand/40 text-sand hover:border-sand hover:bg-sand hover:text-deep-sea;
+  }
+
+  .chip {
+    @apply shrink-0 rounded-xl border border-deep-sea/20 px-4 py-2.5 text-sm font-semibold text-deep-sea transition-colors hover:border-deep-sea;
+  }
+
+  .chip-active {
+    @apply border-deep-sea bg-deep-sea text-sand;
+  }
+}
+
 /* Shopify product descriptions arrive as merchant-authored HTML. */
 .product-description :is(p, ul, ol) {
   margin-block: 0.75rem;

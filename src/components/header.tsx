@@ -6,6 +6,7 @@ import {
   LanguageSwitcherFallback,
 } from "@/components/language-switcher";
 import { MobileNav } from "@/components/mobile-nav";
+import { NavLinks } from "@/components/nav-links";
 import { getCurrentCart } from "@/lib/cart";
 import { localizePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -27,9 +28,8 @@ function CartIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <circle cx="9" cy="21" r="1" />
-      <circle cx="20" cy="21" r="1" />
-      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+      <path d="M6 8h12l1 13H5L6 8Z" />
+      <path d="M9 11V7a3 3 0 0 1 6 0v4" />
     </svg>
   );
 }
@@ -69,37 +69,31 @@ export function Header({
   locale: Locale;
   dict: Dictionary;
 }) {
-  const navClass =
-    "text-sm font-medium tracking-wide uppercase transition-colors hover:text-sky-blue";
+  const links = [
+    { href: "/", label: dict.nav.home },
+    { href: "/products", label: dict.nav.shop },
+    { href: "/about", label: dict.nav.about },
+    { href: "/contact", label: dict.nav.contact },
+  ];
 
   return (
-    <header className="sticky top-0 z-10 bg-deep-sea text-sand shadow-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4 sm:px-6">
+    <header className="sticky top-0 z-10 border-b border-sand/10 bg-deep-sea text-sand">
+      <div className="shell flex items-center justify-between gap-6 py-3">
         <Link href={localizePath(locale, "/")} className="flex items-center">
           <Image
             src="/images/nk-izola-logo.webp"
             alt="NK Izola"
-            width={60}
-            height={70}
+            width={48}
+            height={56}
             priority
           />
         </Link>
 
-        {/* Desktop navigation — unchanged, hidden on mobile. */}
-        <nav className="hidden items-center gap-6 md:flex">
-          <Link href={localizePath(locale, "/")} className={navClass}>
-            {dict.nav.home}
-          </Link>
-          <Link href={localizePath(locale, "/products")} className={navClass}>
-            {dict.nav.shop}
-          </Link>
-          <Link href={localizePath(locale, "/about")} className={navClass}>
-            {dict.nav.about}
-          </Link>
-          <Link href={localizePath(locale, "/contact")} className={navClass}>
-            {dict.nav.contact}
-          </Link>
-          <CartLink locale={locale} dict={dict} />
+        <nav className="hidden items-center gap-8 md:flex">
+          <NavLinks locale={locale} links={links} />
+        </nav>
+
+        <div className="hidden items-center gap-6 md:flex">
           <Suspense
             fallback={
               <LanguageSwitcherFallback
@@ -110,12 +104,13 @@ export function Header({
           >
             <LanguageSwitcher locale={locale} label={dict.nav.language} />
           </Suspense>
-        </nav>
+          <CartLink locale={locale} dict={dict} />
+        </div>
 
         {/* Mobile bar — cart stays one tap away, links collapse into a menu. */}
         <div className="flex items-center gap-5 md:hidden">
           <CartLink locale={locale} dict={dict} />
-          <MobileNav locale={locale} dict={dict} />
+          <MobileNav locale={locale} dict={dict} links={links} />
         </div>
       </div>
     </header>

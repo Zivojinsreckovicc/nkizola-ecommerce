@@ -133,7 +133,7 @@ export function AddToCart({
       <SubmitButton
         disabled={!available}
         pendingText={dict.common.adding}
-        className="w-full rounded-full bg-sun-yellow px-8 py-4 font-display text-lg tracking-wide text-ink uppercase transition-colors hover:bg-sun-yellow/85"
+        className="btn btn-primary w-full py-4 text-lg"
       >
         {available ? dict.common.addToCart : dict.common.soldOut}
       </SubmitButton>

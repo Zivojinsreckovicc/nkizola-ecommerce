@@ -71,19 +71,19 @@ export function StatCounters({
 
   return (
     <section ref={sectionRef} className="bg-deep-sea text-sand">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <h2 className="text-center font-display text-3xl tracking-wide uppercase sm:text-4xl">
+      <div className="shell py-16 sm:py-24">
+        <h2 className="headline-lg">
           {stats.heading}{" "}
           <span className="text-sun-yellow">{stats.headingAccent}</span>
         </h2>
-        <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-4">
           {figures.map((figure, index) => (
-            <div key={stats.labels[index]} className="text-center">
-              <dd className="font-display text-5xl tracking-wide text-sun-yellow tabular-nums sm:text-6xl">
+            <div key={stats.labels[index]} className="border-t border-sand/20 pt-4">
+              <dd className="headline-xl text-sky-blue tabular-nums">
                 {values[index].toLocaleString(locale)}
                 {figure.suffix}
               </dd>
-              <dt className="mt-3 text-sm font-medium tracking-wide text-sand/80 uppercase">
+              <dt className="mt-2 text-sm font-medium text-sand/80 sm:text-base">
                 {stats.labels[index]}
               </dt>
             </div>

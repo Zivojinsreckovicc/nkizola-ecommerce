@@ -11,8 +11,8 @@ export function Footer({
   dict: Dictionary;
 }) {
   return (
-    <footer className="bg-deep-sea text-sand">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+    <footer className="border-t border-sand/15 bg-deep-sea text-sand">
+      <div className="shell grid gap-12 py-14 sm:grid-cols-2 sm:py-20 lg:grid-cols-3">
         <div>
           <Image
             src="/images/nk-izola-logo.webp"
@@ -20,16 +20,16 @@ export function Footer({
             width={60}
             height={70}
           />
-          <p className="mt-3 max-w-xs text-sm text-sand/80">
+          <p className="mt-5 max-w-xs text-sand/80">
             {dict.footer.tagline}
           </p>
         </div>
 
-        <nav aria-label="Footer" className="text-sm">
-          <p className="mb-3 font-semibold tracking-wide uppercase">
+        <nav aria-label="Footer">
+          <p className="eyebrow mb-4 text-sky-blue">
             {dict.footer.storeHeading}
           </p>
-          <ul className="space-y-2 text-sand/80">
+          <ul className="space-y-1 font-display text-2xl uppercase">
             <li>
               <Link
                 href={localizePath(locale, "/products")}
@@ -57,14 +57,14 @@ export function Footer({
           </ul>
         </nav>
 
-        <div className="text-sm">
-          <p className="mb-3 font-semibold tracking-wide uppercase">
+        <div>
+          <p className="eyebrow mb-4 text-sky-blue">
             {dict.footer.clubHeading}
           </p>
           <p className="text-sand/80">{dict.footer.clubText}</p>
           <Link
             href={localizePath(locale, "/about")}
-            className="mt-2 inline-block font-medium text-sky-blue hover:text-sun-yellow"
+            className="mt-4 inline-block font-display text-2xl uppercase hover:text-sky-blue"
           >
             {dict.footer.aboutLink} →
           </Link>
@@ -72,7 +72,7 @@ export function Footer({
       </div>
 
       <div className="border-t border-sand/10">
-        <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-sand/60 sm:px-6">
+        <p className="shell py-5 text-sm text-sand/70">
           © {new Date().getFullYear()} NK Izola. {dict.footer.copyright}
         </p>
       </div>

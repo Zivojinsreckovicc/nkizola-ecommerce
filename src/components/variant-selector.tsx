@@ -23,7 +23,7 @@ export function VariantSelector({ product, selectedOptions, locale }: Props) {
     <div className="space-y-5">
       {options.map((option) => (
         <fieldset key={option.id}>
-          <legend className="mb-2 text-sm font-semibold tracking-wide uppercase">
+          <legend className="mb-2 text-sm font-semibold">
             {option.name}
           </legend>
           <div className="flex flex-wrap gap-2">
@@ -50,7 +50,7 @@ export function VariantSelector({ product, selectedOptions, locale }: Props) {
                   replace
                   scroll={false}
                   aria-current={isSelected ? "true" : undefined}
-                  className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                  className={`min-w-12 rounded-xl border px-4 py-2.5 text-center text-sm font-semibold transition-colors ${
                     isSelected
                       ? "border-deep-sea bg-deep-sea text-sand"
                       : "border-deep-sea/30 bg-white text-ink hover:border-deep-sea"

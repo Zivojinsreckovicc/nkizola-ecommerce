@@ -8,15 +8,15 @@ export default async function NotFound() {
   const dict = await getDictionary(locale);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
-      <p className="font-display text-7xl text-sky-blue">404</p>
-      <h1 className="mt-4 font-display text-3xl tracking-wide text-deep-sea uppercase">
+    <div className="shell py-20 sm:py-28">
+      <p className="headline-xl text-sky-blue">404</p>
+      <h1 className="headline-lg mt-2 text-deep-sea">
         {dict.notFound.title}
       </h1>
-      <p className="mt-4 text-deep-sea/70">{dict.notFound.body}</p>
+      <p className="mt-4 text-lg text-deep-sea/75">{dict.notFound.body}</p>
       <Link
         href={localizePath(locale, "/products")}
-        className="mt-8 inline-block rounded-full bg-sun-yellow px-8 py-4 font-display text-lg tracking-wide text-ink uppercase transition-colors hover:bg-sun-yellow/85"
+        className="btn btn-primary mt-8"
       >
         {dict.notFound.cta}
       </Link>

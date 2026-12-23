@@ -28,7 +28,7 @@ export function ProductCard({
   const { price, compareAtPrice } = getProductPrice(product);
 
   return (
-    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-deep-sea/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-deep-sea/10 bg-white transition-colors hover:border-deep-sea/40">
       <Link
         href={href}
         className="relative block aspect-square overflow-hidden bg-sky-blue/10"
@@ -67,11 +67,11 @@ export function ProductCard({
           className="mt-1.5 text-lg font-semibold text-ink"
         />
 
-        <div className="mt-4 flex flex-col gap-2 pt-1">
+        <div className="mt-auto flex flex-col gap-2 pt-5">
           {canPurchase && needsOptions ? (
             <Link
               href={href}
-              className="block rounded-full bg-sun-yellow px-4 py-2.5 text-center text-xs font-semibold tracking-widest text-ink uppercase transition-colors hover:bg-sun-yellow/85"
+              className="btn btn-primary px-3 py-2.5 text-sm"
             >
               {dict.print.chooseOptions}
             </Link>
@@ -80,7 +80,7 @@ export function ProductCard({
               <form action={buyNow.bind(null, locale, product.handle, variant.id)}>
                 <SubmitButton
                   pendingText={dict.common.redirecting}
-                  className="w-full rounded-full bg-sun-yellow px-4 py-2.5 text-xs font-semibold tracking-widest text-ink uppercase transition-colors hover:bg-sun-yellow/85"
+                  className="btn btn-primary w-full px-3 py-2.5 text-sm"
                 >
                   {dict.common.buyNow}
                 </SubmitButton>
@@ -90,14 +90,14 @@ export function ProductCard({
               >
                 <SubmitButton
                   pendingText={dict.common.adding}
-                  className="w-full rounded-full border border-deep-sea/30 px-4 py-2.5 text-xs font-semibold tracking-widest text-deep-sea uppercase transition-colors hover:border-deep-sea hover:bg-deep-sea hover:text-sand"
+                  className="btn btn-outline w-full px-3 py-2.5 text-sm"
                 >
                   {dict.common.addToCart}
                 </SubmitButton>
               </form>
             </>
           ) : (
-            <span className="block rounded-full bg-ink/5 px-4 py-2.5 text-center text-xs font-semibold tracking-widest text-ink/40 uppercase">
+            <span className="btn bg-ink/5 px-3 py-2.5 text-sm text-ink/60">
               {dict.common.soldOut}
             </span>
           )}

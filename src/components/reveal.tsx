@@ -30,7 +30,12 @@ const TAGS = {
  * version of itself: both states are fully visible, so nothing moves or fades.
  */
 function entrance(reduce: boolean, distance: number, delay: number): Variants {
-  if (reduce) return { hidden: { opacity: 1 }, visible: { opacity: 1 } };
+  if (reduce) {
+    // `y` is reset explicitly: the server renders the offset before the
+    // visitor's motion preference is known.
+    const settled = { opacity: 1, y: 0, transition: { duration: 0 } };
+    return { hidden: settled, visible: settled };
+  }
 
   return {
     hidden: { opacity: 0, y: distance },

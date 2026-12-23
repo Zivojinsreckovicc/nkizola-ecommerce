@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HomeContact } from "@/components/home-contact";
-import { MatchdayBanner } from "@/components/matchday-banner";
-import { OnThePitch } from "@/components/on-the-pitch";
+import { PhotoBanner } from "@/components/photo-banner";
 import { ProductGrid } from "@/components/product-card";
 import { Reveal, Stagger, StaggerItem } from "@/components/reveal";
+import { SplitSection } from "@/components/split-section";
 import { StatCounters } from "@/components/stat-counters";
 import { isLocale, localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
@@ -17,50 +17,60 @@ type Props = {
 
 function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <section className="relative overflow-hidden bg-deep-sea text-sand">
-      <Image
-        src="/images/home-page-hero-background.webp"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="absolute inset-0 object-cover"
-      />
-      <div className="absolute inset-0 bg-deep-sea/75" />
-      <Stagger
-        immediate
-        className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28"
-      >
-        <StaggerItem>
-          <p className="mb-4 font-semibold tracking-widest text-sky-blue uppercase">
-            {dict.home.heroEyebrow}
-          </p>
-        </StaggerItem>
-        <StaggerItem>
-          <h1 className="max-w-3xl font-display text-5xl leading-tight tracking-wide uppercase sm:text-7xl">
-            {dict.home.heroTitle}{" "}
-            <span className="text-sun-yellow">{dict.home.heroTitleAccent}</span>
-          </h1>
-        </StaggerItem>
-        <StaggerItem>
-          <p className="mt-6 max-w-xl text-lg text-sand/85">
-            {dict.home.heroSubtitle}
-          </p>
-        </StaggerItem>
-        <StaggerItem>
-          <Link
-            href={localizePath(locale, "/products")}
-            className="mt-10 inline-block rounded-full bg-sun-yellow px-8 py-4 font-display text-lg tracking-wide text-ink uppercase transition-colors hover:bg-sun-yellow/85"
-          >
-            {dict.common.shopNow}
-          </Link>
-        </StaggerItem>
-      </Stagger>
-      <div
-        aria-hidden="true"
-        className="relative h-2 bg-linear-to-r from-sky-blue via-sea-blue to-sun-yellow"
-      />
-    </section>
+    <PhotoBanner
+      hero
+      image="/images/home-page-hero-background.webp"
+      eyebrow={dict.home.heroEyebrow}
+      title={dict.home.heroTitle}
+      titleAccent={dict.home.heroTitleAccent}
+      body={dict.home.heroSubtitle}
+    >
+      <Link href={localizePath(locale, "/products")} className="btn btn-primary">
+        {dict.common.shopNow}
+      </Link>
+    </PhotoBanner>
+  );
+}
+
+function Matchday({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  return (
+    <PhotoBanner
+      image="/images/image2.jpg"
+      alt={dict.matchday.imageAlt}
+      eyebrow={dict.matchday.eyebrow}
+      title={dict.matchday.title}
+      titleAccent={dict.matchday.titleAccent}
+      body={dict.matchday.body}
+    >
+      <Link href={localizePath(locale, "/products")} className="btn btn-primary">
+        {dict.matchday.cta}
+      </Link>
+    </PhotoBanner>
+  );
+}
+
+function OnThePitch({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  return (
+    <SplitSection
+      tone="blue"
+      media={
+        <Image
+          src="/images/image1.webp"
+          alt={dict.onThePitch.imageAlt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="object-cover"
+        />
+      }
+      eyebrow={dict.onThePitch.eyebrow}
+      title={dict.onThePitch.title}
+      titleAccent={dict.onThePitch.titleAccent}
+      paragraphs={[dict.onThePitch.body1, dict.onThePitch.body2]}
+    >
+      <Link href={localizePath(locale, "/products")} className="btn btn-dark">
+        {dict.onThePitch.cta}
+      </Link>
+    </SplitSection>
   );
 }
 
@@ -77,12 +87,12 @@ async function FeaturedProducts({
     return (
       <Reveal
         as="section"
-        className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6"
+        className="shell py-16 sm:py-24"
       >
-        <h2 className="font-display text-3xl tracking-wide text-deep-sea uppercase">
+        <h2 className="headline-lg text-deep-sea">
           {dict.home.featuredEmptyTitle}
         </h2>
-        <p className="mx-auto mt-4 max-w-md text-deep-sea/70">
+        <p className="mt-4 max-w-md text-lg text-deep-sea/75">
           {dict.home.featuredEmptyBody}
         </p>
       </Reveal>
@@ -90,14 +100,14 @@ async function FeaturedProducts({
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <Reveal className="mb-8 flex items-end justify-between">
-        <h2 className="font-display text-3xl tracking-wide text-deep-sea uppercase">
+    <section className="shell py-16 sm:py-24">
+      <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <h2 className="headline-lg text-deep-sea">
           {dict.home.featuredTitle}
         </h2>
         <Link
           href={localizePath(locale, "/products")}
-          className="text-sm font-semibold text-sea-blue hover:text-deep-sea"
+          className="btn btn-outline"
         >
           {dict.common.viewAll} →
         </Link>
@@ -119,41 +129,54 @@ async function Collections({
   if (collections.length === 0) return null;
 
   return (
-    <section className="bg-sky-blue/15">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <Reveal>
-          <h2 className="mb-8 font-display text-3xl tracking-wide text-deep-sea uppercase">
-            {dict.home.collectionsTitle}
-          </h2>
-        </Reveal>
-        <Stagger
-          as="ul"
-          className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
-        >
-          {collections.map((collection) => (
-            <StaggerItem as="li" key={collection.id}>
-              <Link
-                href={localizePath(locale, `/collections/${collection.handle}`)}
-                className="group relative block aspect-square overflow-hidden rounded-2xl bg-deep-sea shadow-sm transition-shadow hover:shadow-lg"
-              >
-                {collection.image && (
+    <section className="bg-deep-sea text-sand">
+      <Reveal className="shell pt-16 pb-10 sm:pt-24">
+        <h2 className="headline-lg text-sky-blue">
+          {dict.home.collectionsTitle}
+        </h2>
+      </Reveal>
+      {/* One edge-to-edge row on desktop, swipeable below that. */}
+      <Stagger
+        as="ul"
+        className="flex snap-x snap-mandatory gap-px overflow-x-auto border-t border-sand/10 bg-sand/10 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:overflow-visible"
+      >
+        {collections.map((collection) => (
+          <StaggerItem
+            as="li"
+            key={collection.id}
+            className="w-[72vw] shrink-0 snap-start sm:w-[38vw] lg:w-auto"
+          >
+            <Link
+              href={localizePath(locale, `/collections/${collection.handle}`)}
+              className="group flex h-full flex-col bg-deep-sea"
+            >
+              <div className="relative flex aspect-square items-center justify-center overflow-hidden">
+                {collection.image ? (
                   <Image
                     src={collection.image.url}
                     alt={collection.image.altText ?? collection.title}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover opacity-70 transition-transform duration-300 group-hover:scale-105"
+                    sizes="(max-width: 640px) 72vw, (max-width: 1024px) 38vw, 25vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <Image
+                    src="/images/nk-izola-logo.webp"
+                    alt=""
+                    width={96}
+                    height={112}
+                    className="opacity-60"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-deep-sea/85 via-deep-sea/10 to-transparent" />
-                <span className="absolute inset-x-0 bottom-0 px-6 py-6 font-display text-2xl tracking-wide text-sand uppercase">
-                  {collection.title}
-                </span>
-              </Link>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </div>
+              </div>
+              <span className="flex flex-1 items-center justify-between gap-3 px-5 py-6 font-display text-xl uppercase transition-colors group-hover:text-sky-blue">
+                {collection.title}
+                <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+          </StaggerItem>
+        ))}
+      </Stagger>
     </section>
   );
 }
@@ -162,12 +185,10 @@ function ClubStory({ dict }: { dict: Dictionary }) {
   return (
     <Reveal
       as="section"
-      className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6"
+      className="shell grid gap-6 py-20 sm:py-28 lg:grid-cols-2 lg:gap-16"
     >
-      <h2 className="font-display text-3xl tracking-wide text-deep-sea uppercase">
-        {dict.home.clubStoryTitle}
-      </h2>
-      <p className="mt-6 font-serif text-xl leading-relaxed text-ink/85">
+      <h2 className="headline-lg text-deep-sea">{dict.home.clubStoryTitle}</h2>
+      <p className="font-serif text-xl leading-relaxed text-ink/85 sm:text-2xl sm:leading-relaxed">
         {dict.home.clubStoryBody}
       </p>
     </Reveal>
@@ -184,7 +205,7 @@ export default async function HomePage({ params }: Props) {
     <>
       <Hero locale={locale} dict={dict} />
       <FeaturedProducts locale={locale} dict={dict} />
-      <MatchdayBanner locale={locale} dict={dict} />
+      <Matchday locale={locale} dict={dict} />
       <Collections locale={locale} dict={dict} />
       <StatCounters locale={locale} stats={dict.stats} />
       <OnThePitch locale={locale} dict={dict} />

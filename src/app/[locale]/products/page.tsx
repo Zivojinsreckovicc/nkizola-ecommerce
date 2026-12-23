@@ -35,24 +35,24 @@ export default async function ProductsPage({ params }: Props) {
   ]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="shell py-12 sm:py-16">
       <Reveal immediate>
-        <h1 className="font-display text-4xl tracking-wide text-deep-sea uppercase">
+        <h1 className="headline-lg text-deep-sea">
           {dict.products.title}
         </h1>
       </Reveal>
 
       {collections.length > 0 && (
         <Reveal immediate delay={0.08}>
-          <nav aria-label="Collections" className="mt-6 flex flex-wrap gap-2">
-            <span className="rounded-full bg-deep-sea px-4 py-2 text-sm font-medium text-sand">
+          <nav aria-label="Collections" className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
+            <span className="chip chip-active">
               {dict.products.filterAll}
             </span>
             {collections.map((collection) => (
               <Link
                 key={collection.id}
                 href={localizePath(locale, `/collections/${collection.handle}`)}
-                className="rounded-full border border-deep-sea/30 bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-deep-sea"
+                className="chip"
               >
                 {collection.title}
               </Link>

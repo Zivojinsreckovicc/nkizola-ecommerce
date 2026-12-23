@@ -139,34 +139,33 @@ function LanguageSectionFallback({
 
 /**
  * Full-width hamburger navigation for small screens. The panel drops down from
- * the header and animates its height open/closed. The desktop nav is unchanged
- * and simply hidden below the `md` breakpoint, where this takes over.
+ * the header and animates its height open/closed. The desktop nav is
+ * hidden below the `md` breakpoint, where this takes over.
  */
 export function MobileNav({
   locale,
   dict,
+  links,
 }: {
   locale: Locale;
   dict: Dictionary;
+  links: { href: string; label: string }[];
 }) {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // Remember which page the menu was opened on, so navigating closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
   const containerRef = useRef<HTMLDivElement>(null);
-  const close = () => setOpen(false);
-
-  // Close after navigating to a new route.
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const close = () => setOpenOn(null);
 
   // Close on Escape or a click outside the menu while open.
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") setOpenOn(null);
     };
     const onClick = (event: MouseEvent) => {
-      if (!containerRef.current?.contains(event.target as Node)) setOpen(false);
+      if (!containerRef.current?.contains(event.target as Node)) setOpenOn(null);
     };
     window.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onClick);
@@ -176,13 +175,6 @@ export function MobileNav({
     };
   }, [open]);
 
-  const links = [
-    { href: "/", label: dict.nav.home },
-    { href: "/products", label: dict.nav.shop },
-    { href: "/about", label: dict.nav.about },
-    { href: "/contact", label: dict.nav.contact },
-  ];
-
   return (
     <div ref={containerRef}>
       <button
@@ -190,7 +182,7 @@ export function MobileNav({
         aria-label={dict.nav.menu}
         aria-expanded={open}
         aria-controls="mobile-nav"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => setOpenOn(open ? null : pathname)}
         className="flex items-center transition-colors hover:text-sky-blue"
       >
         <MenuIcon open={open} />
@@ -205,21 +197,21 @@ export function MobileNav({
         }`}
       >
         <div className="overflow-hidden">
-          <div className="border-t border-sand/10 px-4 pt-2 pb-6">
+          <div className="border-y border-sand/20 px-4 pt-2 pb-6">
             <nav className="flex flex-col">
               {links.map((link) => (
                 <Link
                   key={link.href}
                   href={localizePath(locale, link.href)}
                   onClick={close}
-                  className="border-b border-sand/10 px-3 py-4 text-base font-medium tracking-wide uppercase transition-colors hover:text-sky-blue"
+                  className="border-b border-sand/10 px-3 py-3 font-display text-3xl uppercase transition-colors hover:text-sky-blue"
                 >
                   {link.label}
                 </Link>
               ))}
             </nav>
 
-            <p className="px-3 pt-5 pb-2 text-xs font-semibold tracking-widest text-sky-blue uppercase">
+            <p className="eyebrow px-3 pt-5 pb-2 text-sky-blue">
               {dict.nav.language}
             </p>
             <Suspense

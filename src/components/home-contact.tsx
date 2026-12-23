@@ -14,46 +14,43 @@ export function HomeContact({
   const details = getContactDetails(dict);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-      <Reveal className="overflow-hidden rounded-3xl bg-deep-sea text-sand shadow-xl">
-        <div className="h-2 bg-linear-to-r from-sky-blue via-sea-blue to-sun-yellow" />
-        <div className="grid gap-10 p-8 sm:p-12 lg:grid-cols-2 lg:gap-16">
-          <div className="flex flex-col justify-center">
-            <h2 className="font-display text-3xl leading-tight tracking-wide uppercase sm:text-4xl">
-              {dict.contact.headerTitle}{" "}
-              <span className="text-sun-yellow">
-                {dict.contact.headerTitleAccent}
-              </span>
-            </h2>
-            <p className="mt-4 max-w-md text-sand/85">
-              {dict.contact.headerBody}
-            </p>
-            <dl className="mt-8 space-y-4">
-              {details.map((detail) => (
-                <div key={detail.label}>
-                  <dt className="text-xs font-semibold tracking-widest text-sky-blue uppercase">
-                    {detail.label}
-                  </dt>
-                  <dd className="mt-1 text-sand/90">
-                    {detail.href ? (
-                      <a
-                        href={detail.href}
-                        className="underline-offset-2 hover:text-sun-yellow hover:underline"
-                      >
-                        {detail.value}
-                      </a>
-                    ) : (
-                      detail.value
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+    <section className="bg-deep-sea text-sand">
+      <Reveal className="shell grid gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 className="headline-lg">
+            {dict.contact.headerTitle}{" "}
+            <span className="text-sun-yellow">
+              {dict.contact.headerTitleAccent}
+            </span>
+          </h2>
+          <p className="mt-6 max-w-md text-lg text-sand/90">
+            {dict.contact.headerBody}
+          </p>
+          <dl className="mt-8 space-y-4">
+            {details.map((detail) => (
+              <div key={detail.label}>
+                <dt className="eyebrow text-sky-blue">
+                  {detail.label}
+                </dt>
+                <dd className="mt-1 text-lg text-sand/90">
+                  {detail.href ? (
+                    <a
+                      href={detail.href}
+                      className="underline-offset-2 hover:text-sun-yellow hover:underline"
+                    >
+                      {detail.value}
+                    </a>
+                  ) : (
+                    detail.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
-          <div className="rounded-2xl bg-sand p-6 sm:p-8">
-            <ContactForm locale={locale} dict={dict} />
-          </div>
+        <div className="rounded-2xl bg-sand p-5 sm:p-8">
+          <ContactForm locale={locale} dict={dict} />
         </div>
       </Reveal>
     </section>

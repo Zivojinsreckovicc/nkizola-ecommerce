@@ -15,9 +15,9 @@ const initialContactState: ContactFormState = {
 };
 
 const fieldClass =
-  "w-full rounded-lg border border-deep-sea/15 bg-white px-4 py-3 text-ink placeholder:text-ink/40 focus:border-sea-blue focus:ring-2 focus:ring-sea-blue/30 focus:outline-none";
+  "w-full rounded-lg border border-deep-sea/15 bg-white px-4 py-3 text-ink placeholder:text-ink/55 focus:border-sea-blue focus:ring-2 focus:ring-sea-blue/30 focus:outline-none";
 const labelClass =
-  "block text-sm font-semibold tracking-wide text-deep-sea uppercase";
+  "block text-sm font-semibold text-deep-sea";
 const errorClass = "mt-1 text-sm text-red-600";
 
 export function ContactForm({
@@ -102,7 +102,7 @@ export function ContactForm({
       <div>
         <label htmlFor={subjectId} className={labelClass}>
           {t.subjectLabel}{" "}
-          <span className="font-normal text-ink/50">{t.subjectOptional}</span>
+          <span className="font-normal text-ink/65">{t.subjectOptional}</span>
         </label>
         <input
           id={subjectId}
@@ -136,7 +136,7 @@ export function ContactForm({
 
       <SubmitButton
         pendingText={t.submitting}
-        className="w-full rounded-full bg-sun-yellow px-8 py-4 font-display text-lg tracking-wide text-ink uppercase transition-colors hover:bg-sun-yellow/85 sm:w-auto"
+        className="btn btn-primary w-full sm:w-auto"
       >
         {t.submit}
       </SubmitButton>
