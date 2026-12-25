@@ -52,16 +52,6 @@
     "clubStoryTitle": "Più di una maglia",
     "clubStoryBody": "Izola è una città di pescatori che vive per il calcio. Dai campi giovanili alla prima squadra, ogni maglia venduta fa andare avanti il club. Quando indossi il blu e il giallo, porti con te tutta la città."
   },
-  "stats": {
-    "heading": "Il club",
-    "headingAccent": "in numeri",
-    "labels": [
-      "Anni sulla costa",
-      "Gol in campionato in questa stagione",
-      "Membri e tifosi",
-      "Squadre giovanili attive"
-    ]
-  },
   "matchday": {
     "eyebrow": "Stadio comunale di Izola",
     "title": "Passione in campo",

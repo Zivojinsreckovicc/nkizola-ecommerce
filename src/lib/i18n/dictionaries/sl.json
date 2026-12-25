@@ -52,16 +52,6 @@
     "clubStoryTitle": "Več kot le dres",
     "clubStoryBody": "Izola je ribiško mesto, ki živi za nogomet. Od mladinskih igrišč do prve ekipe, vsak prodan dres premika klub naprej. Ko nosiš modro in rumeno, s seboj nosiš celo mesto."
   },
-  "stats": {
-    "heading": "Klub",
-    "headingAccent": "v številkah",
-    "labels": [
-      "Let na obali",
-      "Ligaških golov to sezono",
-      "Članov in navijačev",
-      "Aktivnih mladinskih ekip"
-    ]
-  },
   "matchday": {
     "eyebrow": "Mestni stadion Izola",
     "title": "Strast na igrišču",

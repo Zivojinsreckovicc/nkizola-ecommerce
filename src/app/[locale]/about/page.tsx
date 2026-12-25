@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { PhotoBanner } from "@/components/photo-banner";
 import { Reveal } from "@/components/reveal";
 import { SplitSection } from "@/components/split-section";
-import { StatCounters } from "@/components/stat-counters";
 import { isLocale, localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
 import { pageMetadata } from "@/lib/i18n/seo";
@@ -142,7 +141,6 @@ export default async function AboutPage({ params }: Props) {
       <AboutHero dict={dict} />
       <CrestStory dict={dict} />
       <CommunitySection locale={locale} dict={dict} />
-      <StatCounters locale={locale} stats={dict.stats} />
       <StadiumSection dict={dict} />
       <ClosingCta locale={locale} dict={dict} />
     </>

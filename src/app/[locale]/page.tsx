@@ -8,7 +8,6 @@ import { PhotoBanner } from "@/components/photo-banner";
 import { ProductGrid } from "@/components/product-card";
 import { Reveal, Stagger, StaggerItem } from "@/components/reveal";
 import { SplitSection } from "@/components/split-section";
-import { StatCounters } from "@/components/stat-counters";
 import {
   defaultLocale,
   isLocale,
@@ -234,7 +233,6 @@ export default async function HomePage({ params }: Props) {
       <FeaturedProducts locale={locale} dict={dict} />
       <Matchday locale={locale} dict={dict} />
       <Collections locale={locale} dict={dict} />
-      <StatCounters locale={locale} stats={dict.stats} />
       <OnThePitch locale={locale} dict={dict} />
       <ClubStory dict={dict} />
       <HomeContact locale={locale} dict={dict} />
