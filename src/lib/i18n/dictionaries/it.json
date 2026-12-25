@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "Negozio NK Izola",
-    "titleDefault": "Negozio NK Izola — Negozio ufficiale del club",
+    "titleDefault": "Negozio NK Izola | Negozio ufficiale del club",
     "titleTemplate": "%s | Negozio NK Izola",
     "description": "Articoli ufficiali dell'NK Izola. Maglie, sciarpe e abbigliamento per i tifosi del club della costa slovena."
   },
@@ -36,7 +36,7 @@
     "tagline": "Il negozio ufficiale dell'NK Izola. Indossato dalla squadra, creato per i tifosi della costa slovena.",
     "storeHeading": "Negozio",
     "clubHeading": "Club",
-    "clubText": "Una città. Un club. Sostieni l'NK Izola — ogni acquisto sostiene la squadra.",
+    "clubText": "Una città. Un club. Sostieni l'NK Izola. Ogni acquisto sostiene la squadra.",
     "aboutLink": "Scopri l'NK Izola",
     "copyright": "Tutti i diritti riservati."
   },
@@ -44,10 +44,10 @@
     "heroEyebrow": "Negozio ufficiale del club",
     "heroTitle": "Indossa i colori",
     "heroTitleAccent": "di Izola",
-    "heroSubtitle": "Maglie, sciarpe e abbigliamento direttamente dalla costa slovena. Fatti per il giorno della partita — e per ogni giorno dopo.",
+    "heroSubtitle": "Maglie, sciarpe e abbigliamento direttamente dalla costa slovena. Fatti per il giorno della partita, e per ogni giorno dopo.",
     "featuredTitle": "Appena usciti dallo spogliatoio",
     "featuredEmptyTitle": "Nuova collezione in arrivo",
-    "featuredEmptyBody": "La squadra si sta scaldando. I nuovi articoli arriveranno presto qui — torna a trovarci a breve.",
+    "featuredEmptyBody": "La squadra si sta scaldando. I nuovi articoli arriveranno presto qui. Torna a trovarci a breve.",
     "collectionsTitle": "Acquista per collezione",
     "clubStoryTitle": "Più di una maglia",
     "clubStoryBody": "Izola è una città di pescatori che vive per il calcio. Dai campi giovanili alla prima squadra, ogni maglia venduta fa andare avanti il club. Quando indossi il blu e il giallo, porti con te tutta la città."
@@ -74,25 +74,25 @@
     "eyebrow": "Dal campo",
     "title": "Novanta minuti.",
     "titleAccent": "Ogni singola settimana.",
-    "body1": "Ecco com'è il sabato a Izola — primi tocchi, contrasti all'ultimo respiro e tutto il rumore della città dal bordo campo. La squadra dà tutto per lo stemma, settimana dopo settimana.",
-    "body2": "Ogni maglia, sciarpa e maglia da allenamento venduta in questo negozio aiuta a far continuare tutto questo — dalla prima squadra fino alle giovanili che inseguono lo stesso sogno.",
+    "body1": "Ecco com'è il sabato a Izola: primi tocchi, contrasti all'ultimo respiro e tutto il rumore della città dal bordo campo. La squadra dà tutto per lo stemma, settimana dopo settimana.",
+    "body2": "Ogni maglia, sciarpa e maglia da allenamento venduta in questo negozio aiuta a far continuare tutto questo, dalla prima squadra fino alle giovanili che inseguono lo stesso sogno.",
     "cta": "Acquista il kit",
     "imageAlt": "Un attaccante dell'NK Izola che punta un difensore durante una partita in casa"
   },
   "products": {
     "title": "Negozio",
     "filterAll": "Tutti",
-    "empty": "Ancora nessun prodotto disponibile — la prima collezione è in arrivo.",
+    "empty": "Ancora nessun prodotto disponibile. La prima collezione è in arrivo.",
     "metaTitle": "Maglie, sciarpe e abbigliamento per tifosi",
-    "metaDescription": "Sfoglia tutti gli articoli ufficiali dell'NK Izola — maglie, sciarpe, abbigliamento e accessori."
+    "metaDescription": "Sfoglia tutti gli articoli ufficiali dell'NK Izola: maglie, sciarpe, abbigliamento e accessori."
   },
   "collections": {
-    "empty": "Ancora niente in questa collezione — torna a trovarci presto.",
-    "metaDescriptionTemplate": "Articoli ufficiali NK Izola: {title} — acquista la collezione."
+    "empty": "Ancora niente in questa collezione. Torna a trovarci presto.",
+    "metaDescriptionTemplate": "Articoli ufficiali NK Izola: {title}. Acquista la collezione."
   },
   "cart": {
     "title": "Il tuo carrello",
-    "emptyBody": "Il tuo carrello è vuoto — ma lo spogliatoio è pieno di articoli.",
+    "emptyBody": "Il tuo carrello è vuoto, ma lo spogliatoio è pieno di articoli.",
     "emptyCta": "Inizia a fare acquisti",
     "subtotal": "Subtotale",
     "total": "Totale",
@@ -110,22 +110,22 @@
     "numberLabel": "Numero",
     "numberPlaceholder": "10",
     "hint": "Massimo {max} caratteri. Stampato esattamente come inserito.",
-    "errorName": "Inserisci un nome — massimo {max} caratteri, senza caratteri speciali.",
+    "errorName": "Inserisci un nome (massimo {max} caratteri, senza caratteri speciali).",
     "errorNumber": "Inserisci un numero tra 0 e 99.",
     "chooseOptions": "Scegli le opzioni"
   },
   "about": {
     "metaTitle": "Scopri l'NK Izola",
-    "metaDescription": "La storia dietro l'NK Izola — il club calcistico di Izola, Slovenia. Il suo stemma, la sua casa allo Stadio comunale di Izola e la comunità che riempie gli spalti.",
+    "metaDescription": "La storia dietro l'NK Izola, il club calcistico di Izola, Slovenia. Il suo stemma, la sua casa allo Stadio comunale di Izola e la comunità che riempie gli spalti.",
     "heroEyebrow": "Il club",
     "heroTitle": "Una città. Uno stemma.",
     "heroTitleAccent": "Una famiglia.",
-    "heroBody": "L'NK Izola è il club calcistico di Izola — una piccola città di pescatori sulla costa slovena dove il mare, il sole e i pomeriggi di sabato allo Stadio comunale di Izola si fondono insieme.",
+    "heroBody": "L'NK Izola è il club calcistico di Izola, una piccola città di pescatori sulla costa slovena dove il mare, il sole e i pomeriggi di sabato allo Stadio comunale di Izola si fondono insieme.",
     "crestEyebrow": "Lo stemma",
     "crestTitle": "Mare, sole e",
     "crestTitleAccent": "un pallone al centro",
     "crestBody1": "Lo stemma prende i suoi colori direttamente dalla costa: il blu per l'Adriatico su cui si affaccia la città, e il giallo per il sole che vi splende sopra in un pomeriggio di partita. È lo stesso blu e giallo che vedrai sulle tribune dello Stadio comunale di Izola, sulle maglie da allenamento in giro per la città e su ogni maglia di questo negozio.",
-    "crestBody2": "Indossare lo stemma qui significa qualcosa — lega la prima squadra, le giovanili e i tifosi sotto un unico stemma, nella vittoria o nella sconfitta.",
+    "crestBody2": "Indossare lo stemma qui significa qualcosa: lega la prima squadra, le giovanili e i tifosi sotto un unico stemma, nella vittoria o nella sconfitta.",
     "crestAlt": "Lo stemma del club NK Izola",
     "communityEyebrow": "Costruito dalle fondamenta",
     "communityTitle": "Un club di una piccola città",
@@ -137,7 +137,7 @@
     "stadiumEyebrow": "La nostra casa",
     "stadiumTitle": "Stadio comunale di Izola.",
     "stadiumTitleAccent": "Dove accade tutto.",
-    "stadiumBody": "Incastonato vicino alla costa, lo Stadio comunale di Izola è il luogo dove l'NK Izola gioca a calcio da generazioni. Niente palchi aziendali, nessuna distanza dal campo — solo la squadra, la panchina e una folla di blu e giallo abbastanza vicina da sentire ogni grido.",
+    "stadiumBody": "Incastonato vicino alla costa, lo Stadio comunale di Izola è il luogo dove l'NK Izola gioca a calcio da generazioni. Niente palchi aziendali, nessuna distanza dal campo. Solo la squadra, la panchina e una folla di blu e giallo abbastanza vicina da sentire ogni grido.",
     "stadiumImageAlt": "L'NK Izola e la squadra ospite schierate al centro del campo prima del fischio d'inizio allo Stadio comunale di Izola",
     "closingTitle": "Unisciti alla famiglia",
     "closingBody": "Che tu sia di Izola, della costa più ampia o semplicemente ami questo gioco, c'è un posto per te sugli spalti. Prendi i tuoi colori, segui la squadra e ci vediamo allo Stadio comunale di Izola.",
@@ -145,7 +145,7 @@
   },
   "contact": {
     "metaTitle": "Contatti",
-    "metaDescription": "Mettiti in contatto con il team del negozio NK Izola — domande su ordini, taglie, disponibilità o articoli del club dalla costa slovena.",
+    "metaDescription": "Mettiti in contatto con il team del negozio NK Izola: domande su ordini, taglie, disponibilità o articoli del club dalla costa slovena.",
     "headerTitle": "Hai una domanda?",
     "headerTitleAccent": "Scrivici.",
     "headerBody": "Per qualsiasi informazione su ordini, taglie, disponibilità o sui nostri prodotti siamo felici di aiutarti.",
@@ -172,7 +172,7 @@
       "submitting": "Invio in corso…",
       "errorName": "Dicci il tuo nome, per favore.",
       "errorEmail": "Inserisci un indirizzo e-mail valido.",
-      "errorMessage": "Il tuo messaggio è un po' corto — aggiungi qualche dettaglio.",
+      "errorMessage": "Il tuo messaggio è un po' corto. Aggiungi qualche dettaglio.",
       "errorGeneric": "Correggi i campi evidenziati e riprova.",
       "errorDelivery": "Non siamo riusciti a inviare il messaggio. Riprova o scrivici direttamente a {email}."
     }
@@ -212,14 +212,14 @@
     "eyebrow": "Messaggio inviato",
     "title": "Mentre aspetti una risposta,",
     "titleAccent": "esplora il negozio",
-    "body": "Grazie per averci scritto! Ti risponderemo entro pochi giorni — nel frattempo scopri le novità dello store del club.",
+    "body": "Grazie per averci scritto! Ti risponderemo entro pochi giorni. Nel frattempo scopri le novità dello store del club.",
     "ctaHome": "Torna alla home",
     "ctaShop": "Scopri tutti i prodotti",
     "shopHeading": "Intanto guarda qui"
   },
   "notFound": {
     "title": "Fuori dal campo",
-    "body": "Questa pagina non esiste — ma lo spogliatoio sì.",
+    "body": "Questa pagina non esiste, ma lo spogliatoio sì.",
     "cta": "Torna al negozio"
   }
 }

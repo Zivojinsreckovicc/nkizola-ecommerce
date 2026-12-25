@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "NK Izola Store",
-    "titleDefault": "NK Izola Store — Official Club Shop",
+    "titleDefault": "NK Izola Store | Official Club Shop",
     "titleTemplate": "%s | NK Izola Store",
     "description": "Official merchandise of NK Izola. Jerseys, scarves and fan wear for supporters of the club from the Slovenian coast."
   },
@@ -36,7 +36,7 @@
     "tagline": "The official store of NK Izola. Worn by the squad, made for the supporters on the Slovenian coast.",
     "storeHeading": "Store",
     "clubHeading": "Club",
-    "clubText": "One town. One club. Support NK Izola — every purchase backs the squad.",
+    "clubText": "One town. One club. Support NK Izola. Every purchase backs the squad.",
     "aboutLink": "About NK Izola",
     "copyright": "All rights reserved."
   },
@@ -44,10 +44,10 @@
     "heroEyebrow": "Official club store",
     "heroTitle": "Wear the colors",
     "heroTitleAccent": "of Izola",
-    "heroSubtitle": "Jerseys, scarves and fan wear straight from the Slovenian coast. Made for matchday — and every day after.",
+    "heroSubtitle": "Jerseys, scarves and fan wear straight from the Slovenian coast. Made for matchday, and every day after.",
     "featuredTitle": "Fresh from the kit room",
     "featuredEmptyTitle": "Kit drop incoming",
-    "featuredEmptyBody": "The squad is warming up. New merchandise lands here soon — check back shortly.",
+    "featuredEmptyBody": "The squad is warming up. New merchandise lands here soon. Check back shortly.",
     "collectionsTitle": "Shop by collection",
     "clubStoryTitle": "More than a shirt",
     "clubStoryBody": "Izola is a fishing town that lives for its football. From the youth pitches to the first team, every jersey sold keeps the club moving forward. When you wear the blue and yellow, you carry the town with you."
@@ -74,25 +74,25 @@
     "eyebrow": "From the pitch",
     "title": "Ninety minutes.",
     "titleAccent": "Every single week.",
-    "body1": "This is what Saturday looks like in Izola — first touches, last-ditch tackles, and a town's worth of noise from the touchline. The squad gives everything for the crest, week in, week out.",
-    "body2": "Every jersey, scarf and training top sold in this store helps keep that going — from the first team down to the youth sides chasing the same dream.",
+    "body1": "This is what Saturday looks like in Izola: first touches, last-ditch tackles, and a town's worth of noise from the touchline. The squad gives everything for the crest, week in, week out.",
+    "body2": "Every jersey, scarf and training top sold in this store helps keep that going, from the first team down to the youth sides chasing the same dream.",
     "cta": "Shop the kit",
     "imageAlt": "An NK Izola forward driving at a defender during a home match"
   },
   "products": {
     "title": "Shop",
     "filterAll": "All",
-    "empty": "No products available yet — the first drop is on its way.",
+    "empty": "No products available yet. The first drop is on its way.",
     "metaTitle": "Jerseys, Scarves & Fan Wear",
-    "metaDescription": "Browse all official NK Izola merchandise — jerseys, scarves, fan wear and accessories."
+    "metaDescription": "Browse all official NK Izola merchandise: jerseys, scarves, fan wear and accessories."
   },
   "collections": {
-    "empty": "Nothing in this collection yet — check back soon.",
-    "metaDescriptionTemplate": "Official NK Izola {title} — shop the collection."
+    "empty": "Nothing in this collection yet. Check back soon.",
+    "metaDescriptionTemplate": "Official NK Izola {title}. Shop the collection."
   },
   "cart": {
     "title": "Your cart",
-    "emptyBody": "Your cart is empty — the kit room is fully stocked though.",
+    "emptyBody": "Your cart is empty, but the kit room is fully stocked.",
     "emptyCta": "Start shopping",
     "subtotal": "Subtotal",
     "total": "Total",
@@ -110,22 +110,22 @@
     "numberLabel": "Number",
     "numberPlaceholder": "10",
     "hint": "Max {max} characters. Printed exactly as entered.",
-    "errorName": "Enter a name — max {max} characters, no special characters.",
+    "errorName": "Enter a name (max {max} characters, no special characters).",
     "errorNumber": "Enter a number between 0 and 99.",
     "chooseOptions": "Choose options"
   },
   "about": {
     "metaTitle": "About NK Izola",
-    "metaDescription": "The story behind NK Izola — the football club of Izola, Slovenia. Its crest, its home at Izola City Stadium, and the community that fills the stands.",
+    "metaDescription": "The story behind NK Izola, the football club of Izola, Slovenia. Its crest, its home at Izola City Stadium, and the community that fills the stands.",
     "heroEyebrow": "About the club",
     "heroTitle": "One town. One badge.",
     "heroTitleAccent": "One family.",
-    "heroBody": "NK Izola is the football club of Izola — a small fishing town on the Slovenian coast where the sea, the sun and Saturday afternoons at Izola City Stadium all run together.",
+    "heroBody": "NK Izola is the football club of Izola, a small fishing town on the Slovenian coast where the sea, the sun and Saturday afternoons at Izola City Stadium all run together.",
     "crestEyebrow": "The crest",
     "crestTitle": "Sea, sun and",
     "crestTitleAccent": "a ball at the centre",
     "crestBody1": "The badge takes its colours straight from the coast: blue for the Adriatic that the town looks out on, and yellow for the sun that sits over it on a matchday afternoon. It's the same blue and yellow you'll see on the terraces at Izola City Stadium, on training tops around town, and on every shirt in this store.",
-    "crestBody2": "Wearing the crest means something here — it ties the first team, the youth sides and the supporters together under one badge, win or lose.",
+    "crestBody2": "Wearing the crest means something here: it ties the first team, the youth sides and the supporters together under one badge, win or lose.",
     "crestAlt": "The NK Izola club crest",
     "communityEyebrow": "Built from the ground up",
     "communityTitle": "A small town club",
@@ -137,7 +137,7 @@
     "stadiumEyebrow": "Our home",
     "stadiumTitle": "Izola City Stadium.",
     "stadiumTitleAccent": "Where it all happens.",
-    "stadiumBody": "Tucked close to the coast, Izola City Stadium is where NK Izola has played its football for generations. No corporate boxes, no distance from the pitch — just the squad, the bench and a crowd of blue and yellow close enough to hear every shout.",
+    "stadiumBody": "Tucked close to the coast, Izola City Stadium is where NK Izola has played its football for generations. No corporate boxes, no distance from the pitch. Just the squad, the bench and a crowd of blue and yellow close enough to hear every shout.",
     "stadiumImageAlt": "NK Izola and the visiting side lined up at the centre circle before kickoff at Izola City Stadium",
     "closingTitle": "Join the family",
     "closingBody": "Whether you're from Izola, the wider coast, or just love the game, there's a place for you in the stands. Pick up your colours, follow the squad, and we'll see you at Izola City Stadium.",
@@ -145,7 +145,7 @@
   },
   "contact": {
     "metaTitle": "Contact Us",
-    "metaDescription": "Get in touch with the NK Izola store team — questions about orders, sizing, stock or club merchandise from the Slovenian coast.",
+    "metaDescription": "Get in touch with the NK Izola store team: questions about orders, sizing, stock or club merchandise from the Slovenian coast.",
     "headerTitle": "Got a question?",
     "headerTitleAccent": "Write to us.",
     "headerBody": "We're happy to help with anything about orders, sizing, stock or our products.",
@@ -172,7 +172,7 @@
       "submitting": "Sending…",
       "errorName": "Please tell us your name.",
       "errorEmail": "Enter a valid email address.",
-      "errorMessage": "Your message is a little short — add a few details.",
+      "errorMessage": "Your message is a little short. Add a few details.",
       "errorGeneric": "Please fix the highlighted fields and try again.",
       "errorDelivery": "We couldn't send your message right now. Please try again, or email us directly at {email}."
     }
@@ -212,14 +212,14 @@
     "eyebrow": "Message sent",
     "title": "While you wait for a reply,",
     "titleAccent": "browse our shop",
-    "body": "Thanks for writing to us! We'll get back to you within a few days — until then, see what's new in the club wardrobe.",
+    "body": "Thanks for writing to us! We'll get back to you within a few days. Until then, see what's new in the club wardrobe.",
     "ctaHome": "Back to home",
     "ctaShop": "Shop all products",
     "shopHeading": "Shop while you wait"
   },
   "notFound": {
     "title": "Off the pitch",
-    "body": "This page doesn't exist — but the kit room does.",
+    "body": "This page doesn't exist, but the kit room does.",
     "cta": "Back to the shop"
   }
 }
