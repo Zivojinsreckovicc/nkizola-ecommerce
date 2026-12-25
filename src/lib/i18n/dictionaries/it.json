@@ -1,5 +1,6 @@
 {
   "meta": {
+    "siteName": "Negozio NK Izola",
     "titleDefault": "Negozio NK Izola — Negozio ufficiale del club",
     "titleTemplate": "%s | Negozio NK Izola",
     "description": "Articoli ufficiali dell'NK Izola. Maglie, sciarpe e abbigliamento per i tifosi del club della costa slovena."
@@ -82,7 +83,7 @@
     "title": "Negozio",
     "filterAll": "Tutti",
     "empty": "Ancora nessun prodotto disponibile — la prima collezione è in arrivo.",
-    "metaTitle": "Negozio",
+    "metaTitle": "Maglie, sciarpe e abbigliamento per tifosi",
     "metaDescription": "Sfoglia tutti gli articoli ufficiali dell'NK Izola — maglie, sciarpe, abbigliamento e accessori."
   },
   "collections": {
@@ -176,8 +177,38 @@
       "errorDelivery": "Non siamo riusciti a inviare il messaggio. Riprova o scrivici direttamente a {email}."
     }
   },
+  "faq": {
+    "title": "Domande frequenti",
+    "items": [
+      {
+        "question": "Questo è il negozio ufficiale dell'NK Izola?",
+        "answer": "Sì. Questo è il negozio ufficiale dell'NK Izola, il club calcistico di Izola, sulla costa slovena."
+      },
+      {
+        "question": "Cosa posso acquistare qui?",
+        "answer": "Articoli ufficiali dell'NK Izola: maglie, sciarpe, abbigliamento e accessori."
+      },
+      {
+        "question": "Come vengono gestiti ordini e pagamenti?",
+        "answer": "Ordini e pagamento sono gestiti in modo sicuro tramite Shopify."
+      },
+      {
+        "question": "Quando vedo il costo della spedizione?",
+        "answer": "Spedizione e tasse vengono calcolate alla cassa."
+      },
+      {
+        "question": "Cosa sostengo con il mio acquisto?",
+        "answer": "Ogni ordine aiuta a finanziare l'attrezzatura, i viaggi e i programmi dell'accademia che portano i giocatori locali sul campo dello Stadio comunale di Izola."
+      },
+      {
+        "question": "Come posso contattare il negozio?",
+        "answer": "Scrivici a {email} o usa il modulo di contatto in questa pagina. Ti aiutiamo con ordini, taglie, disponibilità e prodotti, e rispondiamo entro pochi giorni."
+      }
+    ]
+  },
   "thankYou": {
     "metaTitle": "Grazie per il tuo messaggio",
+    "metaDescription": "Il tuo messaggio al negozio NK Izola è stato inviato. Ti risponderemo entro pochi giorni.",
     "eyebrow": "Messaggio inviato",
     "title": "Mentre aspetti una risposta,",
     "titleAccent": "esplora il negozio",

@@ -5,7 +5,7 @@ import { ProductGrid } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { isLocale, localizePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { buildAlternates } from "@/lib/i18n/seo";
+import { pageMetadata, truncateDescription } from "@/lib/i18n/seo";
 import { getCollection, getCollectionProducts } from "@/lib/shopify";
 
 type Props = {
@@ -22,16 +22,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ]);
   if (!collection) return {};
 
-  return {
-    title: collection.title,
+  return pageMetadata({
+    locale,
+    path: `/collections/${handle}`,
+    title: collection.seo.title ?? collection.title,
     description:
-      collection.description ||
+      collection.seo.description ||
+      truncateDescription(collection.description) ||
       dict.collections.metaDescriptionTemplate.replace(
         "{title}",
         collection.title.toLowerCase()
       ),
-    alternates: buildAlternates(`/collections/${handle}`),
-  };
+    siteName: dict.meta.siteName,
+  });
 }
 
 export default async function CollectionPage({ params }: Props) {

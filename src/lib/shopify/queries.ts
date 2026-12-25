@@ -14,6 +14,7 @@ const productFragment = /* GraphQL */ `
     title
     description
     descriptionHtml
+    vendor
     availableForSale
     options {
       id
@@ -220,6 +221,10 @@ export const getCollectionsQuery = /* GraphQL */ `
           image {
             ...image
           }
+          seo {
+            title
+            description
+          }
           updatedAt
         }
       }
@@ -241,6 +246,10 @@ export const getCollectionQuery = /* GraphQL */ `
       description
       image {
         ...image
+      }
+      seo {
+        title
+        description
       }
       updatedAt
     }

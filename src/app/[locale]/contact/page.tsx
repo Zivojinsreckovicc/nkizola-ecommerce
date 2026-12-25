@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/contact-form";
+import { Faq } from "@/components/faq";
 import { Reveal, Stagger, StaggerItem } from "@/components/reveal";
 import { getContactDetails } from "@/lib/contact";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
-import { buildAlternates } from "@/lib/i18n/seo";
+import { pageMetadata } from "@/lib/i18n/seo";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -16,11 +17,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
 
   const dict = await getDictionary(locale);
-  return {
+  return pageMetadata({
+    locale,
+    path: "/contact",
     title: dict.contact.metaTitle,
     description: dict.contact.metaDescription,
-    alternates: buildAlternates("/contact"),
-  };
+    siteName: dict.meta.siteName,
+  });
 }
 
 function ContactHeader({ dict }: { dict: Dictionary }) {
@@ -100,6 +103,7 @@ export default async function ContactPage({ params }: Props) {
           </Reveal>
         </div>
       </section>
+      <Faq locale={locale} dict={dict} />
     </>
   );
 }

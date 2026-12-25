@@ -1,33 +1,24 @@
 import type { MetadataRoute } from "next";
-import { defaultLocale, localizePath, locales } from "@/lib/i18n/config";
+import { defaultLocale, locales } from "@/lib/i18n/config";
+import { absoluteUrl, languageAlternates } from "@/lib/i18n/seo";
 import { getCollections, getProducts } from "@/lib/shopify";
-import { getSiteUrl } from "@/lib/utils";
-
-const baseUrl = getSiteUrl().origin;
 
 /**
- * One sitemap entry per page: the canonical is the prefix-free Slovenian URL,
- * with `alternates.languages` listing every locale (en/it prefixed).
+ * One entry per language version of a page, each listing all its translations.
+ * `lastModified` is only set where Shopify gives a real date.
  */
-function entry(path: string, lastModified: Date): MetadataRoute.Sitemap[number] {
-  const languages: Record<string, string> = {};
-  for (const locale of locales) {
-    languages[locale] = `${baseUrl}${localizePath(locale, path)}`;
-  }
-
-  return {
-    url: `${baseUrl}${localizePath(defaultLocale, path)}`,
-    lastModified,
-    alternates: { languages },
-  };
+function entries(
+  path: string,
+  details: { lastModified?: string; images?: string[] } = {}
+): MetadataRoute.Sitemap {
+  return locales.map((locale) => ({
+    url: absoluteUrl(locale, path),
+    ...details,
+    alternates: { languages: languageAlternates(path) },
+  }));
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-  const staticRoutes = ["/", "/products", "/about", "/contact"].map((route) =>
-    entry(route, now)
-  );
-
   // Don't let a Shopify outage or misconfigured credentials break the build;
   // the sitemap still ships with its static routes. Handles are locale-stable,
   // so the default locale is enough to enumerate them.
@@ -43,12 +34,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   return [
-    ...staticRoutes,
-    ...products.map((product) =>
-      entry(`/products/${product.handle}`, new Date(product.updatedAt))
+    ...["/", "/products", "/about", "/contact"].flatMap((path) =>
+      entries(path)
     ),
-    ...collections.map((collection) =>
-      entry(`/collections/${collection.handle}`, new Date(collection.updatedAt))
+    ...collections.flatMap((collection) =>
+      entries(`/collections/${collection.handle}`, {
+        lastModified: collection.updatedAt,
+      })
+    ),
+    ...products.flatMap((product) =>
+      entries(`/products/${product.handle}`, {
+        lastModified: product.updatedAt,
+        images: product.images.map((image) => image.url),
+      })
     ),
   ];
 }

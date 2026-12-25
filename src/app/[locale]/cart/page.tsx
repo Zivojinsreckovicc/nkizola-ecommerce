@@ -24,6 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: dict.cart.metaTitle,
     description: dict.cart.metaDescription,
+    // Personal to each shopper, so kept out of search results and the sitemap.
+    robots: { index: false, follow: true },
   };
 }
 

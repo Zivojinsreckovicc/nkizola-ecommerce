@@ -3,15 +3,17 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { AddToCart } from "@/components/add-to-cart";
+import { JsonLd } from "@/components/json-ld";
 import { Price } from "@/components/price";
 import { Reveal } from "@/components/reveal";
 import { VariantSelector } from "@/components/variant-selector";
 import { isLocale, localizePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { buildAlternates } from "@/lib/i18n/seo";
+import { pageMetadata, truncateDescription } from "@/lib/i18n/seo";
 import type { PrintFieldError } from "@/lib/personalization";
-import { getProduct } from "@/lib/shopify";
+import { getProduct, getProducts } from "@/lib/shopify";
 import type { Product } from "@/lib/shopify/types";
+import { productSchema } from "@/lib/structured-data";
 import { getProductPrice } from "@/lib/utils";
 
 type Props = {
@@ -23,26 +25,40 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, handle } = await params;
   if (!isLocale(locale)) return {};
 
-  const product = await getProduct(locale, handle);
+  const [dict, product, catalog] = await Promise.all([
+    getDictionary(locale),
+    getProduct(locale, handle),
+    getProducts(locale),
+  ]);
   if (!product) return {};
 
-  return {
-    title: product.seo.title ?? product.title,
-    description: product.seo.description ?? product.description,
-    alternates: buildAlternates(`/products/${handle}`),
-    openGraph: product.featuredImage
-      ? {
-          images: [
-            {
-              url: product.featuredImage.url,
-              width: product.featuredImage.width,
-              height: product.featuredImage.height,
-              alt: product.featuredImage.altText ?? product.title,
-            },
-          ],
-        }
+  // Products copied in Shopify keep the original's SEO title. One shared by
+  // several products can't tell them apart, so the product title is used.
+  const seoTitleIsShared =
+    catalog.filter(({ seo }) => seo.title === product.seo.title).length > 1;
+
+  return pageMetadata({
+    locale,
+    path: `/products/${handle}`,
+    title: (!seoTitleIsShared && product.seo.title) || product.title,
+    // Leading with the title keeps colourways that share a description apart.
+    description:
+      product.seo.description ||
+      truncateDescription(
+        `${product.title}: ${product.description || dict.meta.description}`
+      ),
+    siteName: dict.meta.siteName,
+    images: product.featuredImage
+      ? [
+          {
+            url: product.featuredImage.url,
+            width: product.featuredImage.width,
+            height: product.featuredImage.height,
+            alt: product.featuredImage.altText ?? product.title,
+          },
+        ]
       : undefined,
-  };
+  });
 }
 
 function resolveSelectedOptions(
@@ -101,29 +117,9 @@ export default async function ProductPage({ params, searchParams }: Props) {
 
   const { price, compareAtPrice } = getProductPrice(product, selectedVariant);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.title,
-    description: product.description,
-    image: product.featuredImage?.url,
-    offers: {
-      "@type": "AggregateOffer",
-      availability: product.availableForSale
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-      priceCurrency: product.priceRange.minVariantPrice.currencyCode,
-      lowPrice: product.priceRange.minVariantPrice.amount,
-      highPrice: product.priceRange.maxVariantPrice.amount,
-    },
-  };
-
   return (
     <div className="shell py-10 sm:py-14">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={productSchema(product, locale)} />
 
       <Link
         href={localizePath(locale, "/products")}

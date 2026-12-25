@@ -1,19 +1,42 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HomeContact } from "@/components/home-contact";
+import { JsonLd } from "@/components/json-ld";
 import { PhotoBanner } from "@/components/photo-banner";
 import { ProductGrid } from "@/components/product-card";
 import { Reveal, Stagger, StaggerItem } from "@/components/reveal";
 import { SplitSection } from "@/components/split-section";
 import { StatCounters } from "@/components/stat-counters";
-import { isLocale, localizePath, type Locale } from "@/lib/i18n/config";
+import {
+  defaultLocale,
+  isLocale,
+  localizePath,
+  type Locale,
+} from "@/lib/i18n/config";
 import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
+import { pageMetadata } from "@/lib/i18n/seo";
 import { getCollections, getProducts } from "@/lib/shopify";
+import { websiteSchema } from "@/lib/structured-data";
 
 type Props = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+
+  const dict = await getDictionary(locale);
+  return pageMetadata({
+    locale,
+    path: "/",
+    title: { absolute: dict.meta.titleDefault },
+    description: dict.meta.description,
+    siteName: dict.meta.siteName,
+  });
+}
 
 function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
@@ -203,6 +226,10 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
+      {/* A domain has one site name, which Google reads from the root page. */}
+      {locale === defaultLocale && (
+        <JsonLd data={websiteSchema(dict.meta.siteName)} />
+      )}
       <Hero locale={locale} dict={dict} />
       <FeaturedProducts locale={locale} dict={dict} />
       <Matchday locale={locale} dict={dict} />

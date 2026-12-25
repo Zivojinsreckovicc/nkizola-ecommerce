@@ -31,7 +31,6 @@ Open [http://localhost:3000](http://localhost:3000) to see the store.
 | `SHOPIFY_STORE_DOMAIN` | Your Shopify store domain, e.g. `nk-izola.myshopify.com` |
 | `SHOPIFY_STOREFRONT_ACCESS_TOKEN` | Storefront API access token (Shopify admin → Settings → Apps and sales channels → Develop apps → Storefront API) |
 | `SHOPIFY_WEBHOOK_SECRET` | Webhook signing secret (Shopify admin → Settings → Notifications → Webhooks), used to verify calls to `/api/revalidate` |
-| `NEXT_PUBLIC_SITE_URL` | Canonical site URL used for metadata and the sitemap, e.g. `https://store.nkizola.si` |
 | `RESEND_API_KEY` | [Resend](https://resend.com) API key used to deliver contact form submissions |
 
 Without Shopify credentials the site still builds and renders with empty catalog states, so previews never break.
@@ -43,6 +42,9 @@ Without Shopify credentials the site still builds and renders with empty catalog
 - `src/app/cart/actions.ts` — cart mutations as Server Actions (add, update quantity, remove).
 - `src/components/` — shared UI (header, footer, product grid, variant selector).
 - `src/lib/email.ts` — transactional email via the Resend REST API. Contact form submissions are delivered to `CONTACT_EMAIL` (`src/lib/contact.ts`) with the sender's address as `Reply-To`. The `From` domain must stay verified in Resend.
+- `src/lib/site.ts` — the public site URL. Canonicals, hreflang, structured data and the sitemap all use it; change it here if the domain changes.
+- `src/lib/i18n/seo.ts` — page metadata. Every indexable page builds its metadata with `pageMetadata` (self-referencing canonical, hreflang, Open Graph). Cart and thank-you are `noindex`.
+- `src/lib/structured-data.ts` — JSON-LD for products, the FAQ and the site name.
 - Checkout is handled entirely by Shopify via the cart's `checkoutUrl`.
 
 Catalog data is cached for 5 minutes (tagged `catalog`); cart data is always fetched fresh.

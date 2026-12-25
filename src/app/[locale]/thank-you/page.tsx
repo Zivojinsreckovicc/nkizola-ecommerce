@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const dict = await getDictionary(locale);
   return {
     title: dict.thankYou.metaTitle,
+    description: dict.thankYou.metaDescription,
     // A confirmation page has no value in search results, and landing on one
     // from Google is confusing. Kept out of the sitemap for the same reason.
     robots: { index: false, follow: true },

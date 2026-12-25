@@ -1,5 +1,6 @@
 {
   "meta": {
+    "siteName": "Trgovina NK Izola",
     "titleDefault": "Trgovina NK Izola — Uradna klubska trgovina",
     "titleTemplate": "%s | Trgovina NK Izola",
     "description": "Uradni izdelki NK Izola. Dresi, šali in navijaška oprema za podpornike kluba s slovenske obale."
@@ -82,7 +83,7 @@
     "title": "Trgovina",
     "filterAll": "Vse",
     "empty": "Trenutno ni izdelkov — prva kolekcija je na poti.",
-    "metaTitle": "Trgovina",
+    "metaTitle": "Dresi, šali in navijaška oprema",
     "metaDescription": "Prebrskaj vse uradne izdelke NK Izola — drese, šale, navijaško opremo in dodatke."
   },
   "collections": {
@@ -176,8 +177,38 @@
       "errorDelivery": "Sporočila trenutno ni bilo mogoče poslati. Poskusi znova ali nam piši neposredno na {email}."
     }
   },
+  "faq": {
+    "title": "Pogosta vprašanja",
+    "items": [
+      {
+        "question": "Je to uradna trgovina NK Izola?",
+        "answer": "Da. To je uradna trgovina NK Izola, nogometnega kluba iz Izole na slovenski obali."
+      },
+      {
+        "question": "Kaj lahko kupim v trgovini?",
+        "answer": "Uradne izdelke NK Izola: drese, šale, navijaško opremo in dodatke."
+      },
+      {
+        "question": "Kako potekata naročilo in plačilo?",
+        "answer": "Naročila in plačilo varno potekajo prek Shopify."
+      },
+      {
+        "question": "Kdaj izvem, koliko stane poštnina?",
+        "answer": "Poštnina in davki se obračunajo na blagajni."
+      },
+      {
+        "question": "Kaj podprem z nakupom?",
+        "answer": "Vsako naročilo pomaga financirati opremo, potovanja in programe akademije, ki lokalne igralce pripeljejo na igrišče Mestnega stadiona Izola."
+      },
+      {
+        "question": "Kako lahko stopim v stik s trgovino?",
+        "answer": "Piši nam na {email} ali uporabi kontaktni obrazec na tej strani. Pomagamo ti glede naročil, velikosti, zaloge in naših izdelkov, odgovorimo pa v nekaj dneh."
+      }
+    ]
+  },
   "thankYou": {
     "metaTitle": "Hvala za sporočilo",
+    "metaDescription": "Tvoje sporočilo trgovini NK Izola je poslano. Odgovorili ti bomo v nekaj dneh.",
     "eyebrow": "Sporočilo poslano",
     "title": "Medtem ko čakaš na odgovor,",
     "titleAccent": "razišči trgovino",

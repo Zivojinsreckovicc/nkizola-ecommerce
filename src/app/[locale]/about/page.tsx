@@ -8,7 +8,7 @@ import { SplitSection } from "@/components/split-section";
 import { StatCounters } from "@/components/stat-counters";
 import { isLocale, localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
-import { buildAlternates } from "@/lib/i18n/seo";
+import { pageMetadata } from "@/lib/i18n/seo";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -19,11 +19,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
 
   const dict = await getDictionary(locale);
-  return {
+  return pageMetadata({
+    locale,
+    path: "/about",
     title: dict.about.metaTitle,
     description: dict.about.metaDescription,
-    alternates: buildAlternates("/about"),
-  };
+    siteName: dict.meta.siteName,
+  });
 }
 
 function AboutHero({ dict }: { dict: Dictionary }) {

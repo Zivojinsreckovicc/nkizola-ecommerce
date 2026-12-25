@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
-import { getSiteUrl } from "@/lib/utils";
+import { SITE_URL } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/cart", "/en/cart", "/it/cart"],
+      // The cart and thank-you pages are deliberately not listed: they carry
+      // `noindex`, which crawlers only see on pages they're allowed to fetch.
+      disallow: "/api/",
     },
-    sitemap: `${getSiteUrl().origin}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

@@ -41,6 +41,7 @@ export type Product = {
   title: string;
   description: string;
   descriptionHtml: string;
+  vendor: string;
   availableForSale: boolean;
   options: ProductOption[];
   priceRange: {
@@ -68,6 +69,10 @@ export type Collection = {
   title: string;
   description: string;
   image: Image | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+  };
   updatedAt: string;
 };
 

@@ -5,7 +5,7 @@ import { ProductGrid } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { isLocale, localizePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { buildAlternates } from "@/lib/i18n/seo";
+import { pageMetadata } from "@/lib/i18n/seo";
 import { getCollections, getProducts } from "@/lib/shopify";
 
 type Props = {
@@ -17,11 +17,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
 
   const dict = await getDictionary(locale);
-  return {
+  return pageMetadata({
+    locale,
+    path: "/products",
     title: dict.products.metaTitle,
     description: dict.products.metaDescription,
-    alternates: buildAlternates("/products"),
-  };
+    siteName: dict.meta.siteName,
+  });
 }
 
 export default async function ProductsPage({ params }: Props) {

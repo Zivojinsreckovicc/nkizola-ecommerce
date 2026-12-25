@@ -5,8 +5,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { buildAlternates } from "@/lib/i18n/seo";
-import { getSiteUrl } from "@/lib/utils";
+import { SITE_URL } from "@/lib/site";
 import "../globals.css";
 
 const anton = Anton({
@@ -40,13 +39,12 @@ export async function generateMetadata({
   const dict = await getDictionary(locale);
 
   return {
-    metadataBase: getSiteUrl(),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: dict.meta.titleDefault,
       template: dict.meta.titleTemplate,
     },
     description: dict.meta.description,
-    alternates: buildAlternates("/"),
   };
 }
 
